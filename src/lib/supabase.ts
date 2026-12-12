@@ -15,7 +15,12 @@ export function getSupabaseClient() {
   }
 
   if (!supabaseClient) {
-    supabaseClient = createClient(url, publishableKey)
+    supabaseClient = createClient(url, publishableKey, {
+      auth: {
+        flowType: 'implicit',
+        detectSessionInUrl: true,
+      },
+    })
   }
 
   return supabaseClient
